@@ -1,0 +1,9 @@
+id = "news-agent"
+name = "News Agent"
+description = "Agente de notícias híbrido que vasculha tendências virais em YouTube, Twitter, Instagram e web a cada 3 horas. Gera briefs SEO-otimizados na pasta NOTÍCIA e coordena o pipeline de produção de vídeo."
+icon = "newspaper"
+tags = ["news", "viral", "youtube", "trending", "seo", "video-production", "hybrid"]
+
+[defaults]
+max_concurrent_workers = 6
+max_turns = 12

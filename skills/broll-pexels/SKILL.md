@@ -157,17 +157,30 @@ Se não encontrar no Pexels, documente em `missing_broll` e sugira alternativa:
 
 ## Integração com Pexels API
 
-Se a ferramenta `shell` estiver disponível, use a API do Pexels:
+A chave de API está registrada como secret `PEXELS_API_KEY` no Spacebot.
+Use a ferramenta `shell` para buscar clipes diretamente:
 
 ```bash
-# Busca de vídeo no Pexels (requer PEXELS_API_KEY no ambiente)
+# Busca vídeos no Pexels
 curl -s "https://api.pexels.com/videos/search?query={QUERY}&per_page=5&orientation=landscape&size=medium" \
   -H "Authorization: $PEXELS_API_KEY" \
   | jq '.videos[] | {id, url: .url, duration, width, height, user: .user.name}'
 ```
 
-Se a API não estiver disponível, gere o arquivo com as queries e `pexels_api_used: false`
-— o editor faz as buscas manualmente usando as queries fornecidas.
+```bash
+# Busca clipes específicos por ID
+curl -s "https://api.pexels.com/videos/videos/{VIDEO_ID}" \
+  -H "Authorization: $PEXELS_API_KEY" \
+  | jq '{id, url: .url, duration, files: [.video_files[] | select(.quality == "hd") | {link, width, height}]}'
+```
+
+**Para cada momento do roteiro:**
+1. Execute a query principal
+2. Se retornar menos de 2 resultados adequados, execute a `fallback_query`
+3. Salve o `id`, `url`, `download_url` do clipe escolhido em `broll.json`
+
+Se a API falhar ou a variável não estiver disponível, defina `pexels_api_used: false`
+e documente as queries — o editor busca manualmente.
 
 ## Retorno ao Pipeline
 

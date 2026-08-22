@@ -101,26 +101,37 @@ CTAs mal posicionados. Devolva o roteiro corrigido.
 
 ---
 
-### STEP 7 — Simplificação (condicional)
+### STEP 7 — B-Roll Pexels
+**Skill:** `broll-pexels`
+**Input:** `roteiro_v2.md` + `brief.json`
+**Output:** `broll.json` — lista de clipes com timecodes, queries e URLs do Pexels
+
+Execute imediatamente após o roteiro revisado, enquanto os outros steps de SEO
+rodam em paralelo. O editor precisa do `broll.json` junto com o `teleprompter.md`.
+
+---
+
+### STEP 8 — Simplificação (condicional)
 **Skill:** `simplificador-de-texto`
 **Input:** `roteiro_v2.md`
 **Output:** `roteiro_simples.md`
 
-Execute apenas se o tópico for técnico ou o idioma for EN/ES (audiência pode
-ter nível variado). Para notícias simples em PT-BR, pule este step.
+Execute apenas se o tópico for técnico ou o idioma for EN/ES. Para notícias
+simples em PT-BR, pule este step.
 
 ---
 
-### STEP 8 — Teleprompter
+### STEP 9 — Teleprompter
 **Skill:** `formatador-de-teleprompter`
-**Input:** `roteiro_v2.md` (ou `roteiro_simples.md` se Step 7 foi executado)
-**Output:** `teleprompter.md` — roteiro formatado para leitura em câmera
+**Input:** `roteiro_v2.md` (ou `roteiro_simples.md` se Step 8 foi executado)
+**Output:** `teleprompter.md` — roteiro formatado para XTTS-v2 (voz Craig Gutsy)
 
-Blocos curtos, pausas marcadas, palavras de ênfase destacadas.
+Blocos curtos, pausas marcadas, palavras de ênfase destacadas. Este arquivo
+vai direto para o narrador `--motor xtts`.
 
 ---
 
-### STEP 9 — Descrição SEO
+### STEP 10 — Descrição SEO
 **Skill:** `descricao-seo-de-video`
 **Input:** `brief.json` + `titulos.md` + `roteiro_v2.md`
 **Output:** `descricao.md` — descrição completa do YouTube com SEO
@@ -129,21 +140,21 @@ Inclua: hook nas primeiras 125 chars, timestamps, links, hashtags.
 
 ---
 
-### STEP 10 — Tags
+### STEP 11 — Tags
 **Skill:** `gerador-de-tags-de-video`
 **Input:** `brief.json` + `titulos.md`
 **Output:** `tags.md` — 15-20 tags ranqueadas por relevância
 
 ---
 
-### STEP 11 — Legendas e Capítulos
+### STEP 12 — Legendas e Capítulos
 **Skill:** `legenda-e-capitulos`
-**Input:** `roteiro_v2.md` (ou teleprompter) + `titulos.md`
+**Input:** `roteiro_v2.md` + `titulos.md`
 **Output:** `capitulos.md` — timestamps dos capítulos prontos para colar na descrição
 
 ---
 
-### STEP 12 — Shorts (condicional)
+### STEP 13 — Shorts (condicional)
 **Skill:** `criador-de-shorts`
 **Input:** `roteiro_v2.md` + `brief.json`
 **Output:** `shorts.md` — roteiro do Short (60s) extraído do vídeo principal
@@ -153,7 +164,7 @@ focando no momento mais impactante.
 
 ---
 
-### STEP 13 — Repurposing
+### STEP 14 — Repurposing
 **Skill:** `repurposing-de-conteudo`
 **Input:** `roteiro_v2.md` + `brief.json` + `tags.md`
 **Output:** `repurposing.md` — adaptações para Instagram, TikTok, Twitter/X, LinkedIn
@@ -173,13 +184,14 @@ upload/{slug}/
 ├── cta.md                  ← Step 4
 ├── roteiro.md              ← Step 5
 ├── roteiro_v2.md           ← Step 6 (versão final revisada)
-├── roteiro_simples.md      ← Step 7 (se aplicável)
-├── teleprompter.md         ← Step 8
-├── descricao.md            ← Step 9
-├── tags.md                 ← Step 10
-├── capitulos.md            ← Step 11
-├── shorts.md               ← Step 12 (se aplicável)
-├── repurposing.md          ← Step 13
+├── broll.json              ← Step 7 (clipes Pexels com timecodes e URLs)
+├── roteiro_simples.md      ← Step 8 (se aplicável)
+├── teleprompter.md         ← Step 9 (→ XTTS-v2 Craig Gutsy)
+├── descricao.md            ← Step 10
+├── tags.md                 ← Step 11
+├── capitulos.md            ← Step 12
+├── shorts.md               ← Step 13 (se aplicável)
+├── repurposing.md          ← Step 14
 └── READY.md                ← checklist final
 ```
 
@@ -197,7 +209,8 @@ upload/{slug}/
 - [ ] Título confirmado (máx 60 chars)
 - [ ] Thumbnail texto aprovado
 - [ ] Roteiro v2 revisado
-- [ ] Teleprompter formatado
+- [ ] B-roll Pexels mapeado (broll.json)
+- [ ] Teleprompter formatado (→ XTTS-v2)
 - [ ] Descrição SEO pronta
 - [ ] Tags (mín 15)
 - [ ] Capítulos prontos
@@ -228,6 +241,7 @@ Após cada step concluído, atualize o campo `pipeline` no `brief.json`:
   "cta": true,
   "roteiro": true,
   "feedback": true,
+  "broll_pexels": true,
   "simplificado": false,
   "teleprompter": true,
   "descricao_seo": true,
@@ -250,7 +264,7 @@ Use `set_outcome` com:
 📁 Pasta: NOTÍCIA/{data}/upload/{slug}/
 
 ✅ Título | ✅ Gancho | ✅ Thumbnail copy
-✅ Roteiro v2 | ✅ Teleprompter | ✅ SEO
+✅ Roteiro v2 | ✅ B-Roll Pexels | ✅ Teleprompter | ✅ SEO
 ✅ Tags ({N}) | ✅ Capítulos | ✅ Shorts | ✅ Repurposing
 
 🚀 Título final: "{titulo_final}"
